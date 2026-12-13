@@ -1,4 +1,4 @@
-# **source.c**/**source.h**
+# **source.c**
 
 ## <u>Description</u>:
 This module handles source-code acquisition.\
@@ -57,4 +57,73 @@ It's resposible for reading the source files and providing there contents.
 
     ```
 
+---
+# **lexer.c**
 
+## <u>Description</u>:
+This module handles lexical analyze.\
+It's resposible for Tokenized  the source text and providing there as token array.
+
+## <u>functions</u>:
+
+- ### is_symbol:
+
+    ```c 
+    token_cheak is_symbol(const char *source)
+    ```
+    - description:
+
+        Cheaks if the source input is a symbol.
+
+    - parameters : 
+
+        |parameter| Type | Description |
+        |-|-|-|
+        |source|String |input text |
+
+    - return:
+
+        The function return [**token_cheak**](/docs/datatypes.md#token_cheak)
+
+    - errors:
+
+        In case of any error the retrun value well be [**{is_matched = false, type = tok_id}**](/docs/datatypes.md#token_cheak)  .
+
+    - example:
+    ```c
+        #include <stdio.h>
+        #include <string.h>
+        #include "lexer.h"
+
+        int main(void)
+        {
+            // Example 1
+            const char *source_1 = "not symbol";
+
+            token_cheak result = is_symbol(source_1);
+
+            printf("is symbol : %s ,tok_type : %s",
+                        result.is_matched ? "true" : "false",
+                        result.type);
+            /*
+                Output:
+                    is symbol : false ,tok_type : tok_id"
+            */
+
+            // Example 2
+            const char *source_2 = "+";
+
+            result = is_symbol(source_2);
+
+            printf("is symbol : %s ,tok_type : %s",
+                        result.is_matched ? "true" : "false",
+                        result.type);
+            /*
+                Output:
+                    is symbol : true ,tok_type : tok_plus"
+            */
+
+            return 0;
+        }
+
+    ```
