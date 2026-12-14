@@ -32,7 +32,7 @@ char *read_file(const char *file_path)
     //Read File Content 
     while (true)
     {
-        //check if we have enough byffer and keeping room for '\0'
+        //check if we have enough buffer and keeping room for '\0'
         if (buffer_len + 1 >= buffer_cap)
         {
             if (buffer_cap >= SIZE_MAX - BUFFER_SIZE)

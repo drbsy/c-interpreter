@@ -1,11 +1,11 @@
 # **lexer.c**/**lexer.h**
 
-## token_cheak:
+## token_check:
 
 ```c  
     typedef struct
     {
         bool is_matched;
         token_type type;
-    } token_cheak;
+    } token_check;
 ```

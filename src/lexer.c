@@ -166,7 +166,7 @@ int tokenize(char *source, token_array *return_array)
         left = right;
         size_t start_col = col;
 
-        // Cheak for symbols 
+        // Check for symbols 
     
         char symbol[3] = {source[right], '\0', '\0'};
         token_check symbol_result = is_symbol(symbol);
@@ -284,7 +284,6 @@ int tokenize(char *source, token_array *return_array)
             free(content);
         }
     }
-
     if (extand_token_array(tokens) != 0)
     {
         free_token_array(tokens);
