@@ -237,7 +237,7 @@ int tokenize(char *source, token_array *return_array)
             {
                 current_state = keyword;
             }
-            else if (is_int(content).is_matched && current_state == none)
+            else if (is_int(content).is_matched)
             {
                 current_state = integer ;
             }
@@ -246,55 +246,32 @@ int tokenize(char *source, token_array *return_array)
             if (is_symbol(one).is_matched || is_space(source[right]) || 
                 source[right] == '\0' ||  source[right] == '\r' || source[right] == '\n') 
             {
+                token_type type = tok_id;
                 switch (current_state)
                 {
                     case keyword:
-                        if (extand_token_array(tokens) != 0)
-                        {
-                            free(content);
-                            free_token_array(tokens);
-                            return 2;
-                        }
-                        if (emit_token(&tokens->tokens[tokens->length],
-                            keyword_result.type, content, start_col, line) != 0)
-                        {
-                            free(content);
-                            free_token_array(tokens);
-                            return 3;
-                        }
+                        type = keyword_result.type;
                         break;
                     case integer :
-                        if (extand_token_array(tokens) != 0)
-                        {
-                            free(content);
-                            free_token_array(tokens);
-                            return 2;
-                        }
-                        
-                        if (emit_token(&tokens->tokens[tokens->length],
-                            tok_number, content, start_col, line) != 0)
-                        {
-                            free(content);
-                            free_token_array(tokens);
-                            return 3;
-                        }
+                        type = tok_number;
                         break;
                     case none:
-                        if (extand_token_array(tokens) != 0)
-                        {
-                            free(content);
-                            free_token_array(tokens);
-                            return 2;
-                        }
-                        
-                        if (emit_token(&tokens->tokens[tokens->length],
-                            tok_id, content, start_col, line) != 0)
-                        {
-                            free(content);
-                            free_token_array(tokens);
-                            return 3;
-                        }
+                        type = tok_id;
                         break;
+                }
+
+                if (extand_token_array(tokens) != 0)
+                {
+                    free(content);
+                    free_token_array(tokens);
+                    return 2;
+                }
+                if (emit_token(&tokens->tokens[tokens->length],
+                    type, content, start_col, line) != 0)
+                {
+                    free(content);
+                    free_token_array(tokens);
+                    return 3;
                 }
                 keyword_result = (token_cheak){.is_matched = false, .type = tok_id};
                 tokens->length++;
