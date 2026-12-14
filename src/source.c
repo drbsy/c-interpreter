@@ -32,7 +32,7 @@ char *read_file(const char *file_path)
     //Read File Content 
     while (true)
     {
-        //cheak if the we have enugh byffer and keeping room for '/0'
+        //check if we have enough byffer and keeping room for '\0'
         if (buffer_len + 1 >= buffer_cap)
         {
             if (buffer_cap >= SIZE_MAX - BUFFER_SIZE)
@@ -42,26 +42,26 @@ char *read_file(const char *file_path)
                 return NULL;
             }
             size_t new_buffer_cap = buffer_cap + BUFFER_SIZE;
-            char *new_baffer = realloc(buffer, new_buffer_cap);
-            if (new_baffer == NULL)
+            char *new_buffer = realloc(buffer, new_buffer_cap);
+            if (new_buffer == NULL)
             {
                 free(buffer);
                 fclose(fp);
                 return NULL;
             }
-            buffer = new_baffer;
+            buffer = new_buffer;
             buffer_cap = new_buffer_cap;
         }
         
         //READ THE FILE
-        size_t availble_space = buffer_cap - buffer_len -1;
-        size_t x = fread(buffer + buffer_len, 1, availble_space, fp);
+        size_t available_space = buffer_cap - buffer_len -1;
+        size_t x = fread(buffer + buffer_len, 1, available_space, fp);
         buffer_len += x;
 
-        //cheak if it reach EOF
-        if (x < availble_space)
+        //check if it reaches EOF
+        if (x < available_space)
         {
-            //cheak if it a read error;
+            //check if it a read error;
             if (ferror(fp))
             {
                 free(buffer);

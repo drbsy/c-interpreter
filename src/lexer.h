@@ -41,7 +41,7 @@ typedef struct
 {
     bool is_matched;
     token_type type;
-} token_cheak;
+} token_check;
 
 
 int tokenize(char *source, token_array *return_array);

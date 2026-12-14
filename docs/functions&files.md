@@ -2,7 +2,7 @@
 
 ## <u>Description</u>:
 This module handles source-code acquisition.\
-It's resposible for reading the source files and providing there contents.
+It's responsible for reading the source files and providing their contents.
 
 ## <u>functions</u>:
 
@@ -23,11 +23,11 @@ It's resposible for reading the source files and providing there contents.
 
     - return:
 
-        The function return ```char *``` poiting to a null-terminated string containing the file contents
+        The function return ```char *``` pointing to a null-terminated string containing the file contents
 
     - errors:
 
-        In case of any error the retrun value well be ***NULL***.
+        In case of any error the return value will be ***NULL***.
 
     - example:
     ```c
@@ -61,19 +61,19 @@ It's resposible for reading the source files and providing there contents.
 # **lexer.c**
 
 ## <u>Description</u>:
-This module handles lexical analyze.\
-It's resposible for Tokenized  the source text and providing there as token array.
+This module handles lexical analysis.\
+It's responsible for Tokenized  the source text and providing them as a token array.
 
 ## <u>functions</u>:
 
 - ### is_symbol:
 
     ```c 
-    token_cheak is_symbol(const char *source)
+    token_check is_symbol(const char *source)
     ```
     - description:
 
-        Cheaks if the source input is a symbol.
+        Checks if the source input is a symbol.
 
     - parameters : 
 
@@ -83,11 +83,11 @@ It's resposible for Tokenized  the source text and providing there as token arra
 
     - return:
 
-        The function return [**token_cheak**](/docs/datatypes.md#token_cheak)
+        The function return [**token_check**](/docs/datatypes.md#token_check)
 
     - errors:
 
-        In case of any error the retrun value well be [**{is_matched = false, type = tok_id}**](/docs/datatypes.md#token_cheak)  .
+        In case of any error the return value will be [**{is_matched = false, type = tok_id}**](/docs/datatypes.md#token_check)  .
 
     - example:
     ```c
@@ -100,7 +100,7 @@ It's resposible for Tokenized  the source text and providing there as token arra
             // Example 1
             const char *source_1 = "not symbol";
 
-            token_cheak result = is_symbol(source_1);
+            token_check result = is_symbol(source_1);
 
             printf("is symbol : %s ,tok_type : %s",
                         result.is_matched ? "true" : "false",

@@ -23,41 +23,41 @@ typedef enum
     keyword
 }lexeme_state;
 
-token_cheak is_symbol(const char *source)
+token_check is_symbol(const char *source)
 {
-    if (!source) return (token_cheak){.is_matched = false, .type = tok_id};
+    if (!source) return (token_check){.is_matched = false, .type = tok_id};
     for (size_t i = 0; i < symbols_len; i++)
     {
         if (strcmp(source, symbols[i].value) == 0)
         {
-            return (token_cheak){.is_matched = true,.type = symbols[i].type};
+            return (token_check){.is_matched = true,.type = symbols[i].type};
         }
     }
-    return (token_cheak){.is_matched = false, .type = tok_id};
+    return (token_check){.is_matched = false, .type = tok_id};
 }
 
-token_cheak is_keyword(const char *source)
+token_check is_keyword(const char *source)
 {
-    if (!source) return (token_cheak){.is_matched = false, .type = tok_id};
+    if (!source) return (token_check){.is_matched = false, .type = tok_id};
     for (size_t i = 0; i < keywords_len; i++)
     {
         if (strcmp(source, keywords[i].value) == 0)
         {
-            return (token_cheak){.is_matched = true, .type = keywords[i].type};
+            return (token_check){.is_matched = true, .type = keywords[i].type};
         }
     }
-    return (token_cheak){.is_matched = false, .type = tok_id};
+    return (token_check){.is_matched = false, .type = tok_id};
 }
 
-token_cheak is_int(const char *source)
+token_check is_int(const char *source)
 {
-    if (!source || *source == '\0') return (token_cheak){.is_matched = false, .type = tok_id}; 
+    if (!source || *source == '\0') return (token_check){.is_matched = false, .type = tok_id}; 
     for (size_t i = 0; source[i] != '\0'; i++)
     {
         if (!isdigit((unsigned char)source[i]))
-            return (token_cheak){.is_matched = false, .type = tok_id}; 
+            return (token_check){.is_matched = false, .type = tok_id}; 
     }
-    return (token_cheak){.is_matched = true, .type = tok_number};
+    return (token_check){.is_matched = true, .type = tok_number};
 }
 
 int extand_token_array(token_array *tokens)
@@ -148,7 +148,7 @@ int tokenize(char *source, token_array *return_array)
         /* 
             skip new lines:
             '\n' modern mac and linux.
-            '\r' legacy mac os.
+            '\r' classic mac os.
             '\r' + '\n' windows.
         */
         if (source[right] == '\n' || source[right] == '\r')
@@ -169,7 +169,7 @@ int tokenize(char *source, token_array *return_array)
         // Cheak for symbols 
     
         char symbol[3] = {source[right], '\0', '\0'};
-        token_cheak symbol_result = is_symbol(symbol);
+        token_check symbol_result = is_symbol(symbol);
 
         if (symbol_result.is_matched)
         {
@@ -208,7 +208,7 @@ int tokenize(char *source, token_array *return_array)
             continue;
         }
 
-        token_cheak keyword_result = {.is_matched = false, .type = tok_id};
+        token_check keyword_result = {.is_matched = false, .type = tok_id};
         lexeme_state current_state = none;
 
         while (true)
@@ -273,7 +273,7 @@ int tokenize(char *source, token_array *return_array)
                     free_token_array(tokens);
                     return 3;
                 }
-                keyword_result = (token_cheak){.is_matched = false, .type = tok_id};
+                keyword_result = (token_check){.is_matched = false, .type = tok_id};
                 tokens->length++;
                 free(content);
                 break;
