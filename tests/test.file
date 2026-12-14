@@ -1,1 +1,6 @@
-Hello, World
+var x = 10
+var y = x + 20 * 3
+var z=y-x/2
+total = x+y
+
+var abc123 = 42

@@ -1,6 +1,8 @@
 #ifndef LEXER_H
 #define LEXER_H
 
+#include <stdbool.h>
+
 typedef enum
 {
     tok_var,
@@ -43,5 +45,6 @@ typedef struct
 
 
 int tokenize(char *source, token_array *return_array);
+int free_token_array(token_array *tokens);
 
 #endif

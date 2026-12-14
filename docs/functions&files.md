@@ -49,7 +49,7 @@ It's resposible for reading the source files and providing there contents.
             }
 
             // Print the file contents.
-            printf(text);
+            printf(f_content);
 
             return 0;
         }
