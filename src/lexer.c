@@ -64,11 +64,11 @@ int extand_token_array(token_array *tokens)
 {
     if (!tokens) return 1;
     if (tokens->capacity > tokens->length) return 0;
-    if (tokens->capacity == SIZE_MAX) return 3;
+    if (tokens->capacity == SIZE_MAX) return 2;
     size_t new_cap = tokens->capacity + 1;
-    if (new_cap > SIZE_MAX / sizeof(token)) return 4;
+    if (new_cap > SIZE_MAX / sizeof(token)) return 3;
     token *growth = realloc(tokens->tokens,new_cap * sizeof(token));
-    if (!growth) return 5;
+    if (!growth) return 4;
     tokens->tokens = growth;
     tokens->capacity = new_cap;
     return 0;
