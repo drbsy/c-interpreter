@@ -9,17 +9,17 @@
     token_check is_symbol(const char *source)
     ```
 
-- **description:**:
+- **description:**
 
     This function check if the input string is in the symbols table.
 
-- **parameters:**:
+- **parameters:**
 
     |parameter|type|description|
     |---------|-------------|-------------|
     |source| string| The input string|
 
-- **returns:**:
+- **returns:**
 
     |return|meaning|
     |---------|-------------|
@@ -38,7 +38,7 @@
 
     This function check if the input string is in the keywords table.
 
-- parameters:
+- **parameters**:
     |parameter|type|description|
     |---------|-------------|-------------|
     |source| string| The input string|
