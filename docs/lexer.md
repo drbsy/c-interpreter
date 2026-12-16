@@ -51,7 +51,7 @@
     |[.is_matched = true, .type = {type_from the keywords table}]()| The input exists in the keywords table|
 
 ## is_int:
-- **function:**)
+- **function:**
 
     ```c
     token_check is_int(const char *source)
@@ -76,23 +76,23 @@
 
 
 ## extand_token_array:
-- function:
+- **function:**
 
     ```c
     int extand_token_array(token_array *tokens)
     ```
 
-- description:
+- **description:**
 
     This function extends the [token_array.tokens]() array by 1.
 
-- parameters:
+- **parameters:**
     |parameter|type|description|
     |---------|-------------|-------------|
     |tokens| [token_array]()|Pointer to the token_array to resize.|
 
 
-- returns:
+- **returns:**
 
     |return|meaning|
     |---------|-------------|
@@ -103,17 +103,17 @@
     |4| failed to allocate ram|
 
 ## string_slice:
-- function:
+- **function:**
 
     ```c
     int string_slice(const char *source,const size_t start,const size_t end,char *return_string)
     ```
 
-- description:
+- **description:**
 
     This function slices the input string and writes the result to the return_string pointer.
 
-- parameters:
+- **parameters:**
     |parameter|type|description|
     |---------|-------------|-------------|
     |source| string|The input string.|
@@ -122,7 +122,7 @@
     |return_string| string|Pointer to the return_string to store the output|
 
 
-- returns:
+- **returns:**
 
     |return|meaning|
     |---------|-------------|
@@ -134,13 +134,13 @@
 
 ## emit_token:
 
-- function:
+- **function:**
 
     ```c
    int emit_token(token *tok,token_type type,const char *content,size_t col, size_t row)
     ```
 
-- description:
+- **description:**
     This function emits the input token info into the tok.
 
 - parameters:
@@ -153,7 +153,7 @@
     |row|size_t|token row or line|
 
 
-- returns:
+- **returns:**
 
     |return|meaning|
     |---------|-------------|
